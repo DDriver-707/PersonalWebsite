@@ -274,6 +274,31 @@
       color: #d9e2ea;
     }
 
+    .tile .meta {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--ucsc-blue);
+      margin: -6px 0 12px;
+    }
+
+    .dark .tile .meta {
+      color: var(--ucsc-gold);
+    }
+
+    .tile ul {
+      margin-left: 18px;
+      color: #2c2c2c;
+    }
+
+    .dark .tile ul {
+      color: #d9e2ea;
+    }
+
+    .tile li {
+      margin-bottom: 6px;
+    }
+
     .status {
       display: inline-block;
       margin-bottom: 12px;
@@ -422,6 +447,7 @@
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
       </nav>
     </header>
@@ -432,7 +458,7 @@
         <h1>Building useful systems for real people.</h1>
         <div class="gold-line"></div>
         <p class="subtitle">
-          I’m Desmond Driver, a UCSC Computer Science student focused on <strong>IT support, implementation, business systems, and product thinking</strong>. I like work where I can talk to users, fix problems, and help turn scattered ideas into something clear and useful.
+          I’m Desmond Driver, a UCSC Computer Science student and Technical Support Specialist with UCSC IT Services, focused on <strong>IT support, endpoint deployment, business systems, and product thinking</strong>. I like work where I can talk to users, fix problems, and help turn scattered ideas into something clear and useful.
         </p>
         <div class="buttons">
           <a class="btn" href="mailto:dtdriver@ucsc.edu">Email Me</a>
@@ -444,13 +470,15 @@
       <aside class="profile-card">
         <img src="IMG_8969.png" alt="Portrait of Desmond Driver" onerror="this.onerror=null; this.src='profile.jpg';" />
         <div class="card-meta">
-          <p><strong>Current lane:</strong> IT support, business systems, implementation, and product operations.</p>
+          <p><strong>Current lane:</strong> IT support, endpoint provisioning, business systems, and product operations.</p>
           <p><strong>Based in:</strong> Santa Cruz, California</p>
           <div class="quick-tags">
-            <span>UCSC</span>
-            <span>Adobe</span>
-            <span>GetVirtual</span>
+            <span>UCSC ITS</span>
             <span>Library IT</span>
+            <span>drivethemus1c</span>
+            <span>GetVirtual</span>
+            <span>Adobe</span>
+            <span>NSBE</span>
           </div>
         </div>
       </aside>
@@ -465,13 +493,13 @@
       </div>
       <div>
         <p>
-          I’m studying Computer Science with a Technology Information Management minor at UC Santa Cruz. I’m not only interested in writing code. I’m interested in how technology actually gets used, supported, explained, and improved.
+          I’m studying Computer Science with a Technology &amp; Information Management minor at UC Santa Cruz (graduating June 2027, 3.57 GPA, Dean’s Honors). I’m not only interested in writing code. I’m interested in how technology actually gets used, supported, explained, and improved.
         </p>
         <p>
-          That is why my experience sits across IT and circulation support, Adobe student onboarding, client website planning, and startup style product work. I enjoy being the person who can understand the technical side and still communicate it clearly to the people using it.
+          That is why my experience sits across campus IT (imaging and deploying computers, working tickets, managing accounts), library tech support, remote support for music producers through my own business, client website work, and Adobe student onboarding. I enjoy being the person who can understand the technical side and still communicate it clearly to the people using it.
         </p>
         <div class="mini-list">
-          <div><strong>What I bring:</strong> troubleshooting, communication, documentation, and follow through.</div>
+          <div><strong>What I bring:</strong> troubleshooting, hardware repair, endpoint deployment, communication, documentation, and follow through.</div>
           <div><strong>What I’m looking for:</strong> IT, implementation, product operations, or business systems roles.</div>
         </div>
       </div>
@@ -484,18 +512,43 @@
     <div class="grid">
       <div class="tile">
         <span class="status">Current</span>
-        <h3>GetVirtual Business Assistance Intern</h3>
-        <p>Working with a real client on online presence, website direction, content planning, social media, SEO, and digital business setup. The focus is helping turn a rough need into a clean plan the client can actually use.</p>
+        <h3>Technical Support Specialist, UCSC IT Services</h3>
+        <p class="meta">Hardware Depot • Sept 2026 – Present</p>
+        <ul>
+          <li>Image and deploy Windows and macOS computers for faculty, staff, and departments, using a custom MDT LiteTouch USB imaging tool for PCs and Jamf for Macs.</li>
+          <li>Work incidents and requests in ServiceNow and support users remotely through TeamViewer.</li>
+          <li>Diagnose and repair laptops and desktops, and manage accounts and security groups in Active Directory.</li>
+        </ul>
+      </div>
+      <div class="tile">
+        <span class="status">Current</span>
+        <h3>Library IT and Circulation Maintenance</h3>
+        <p class="meta">UCSC University Library • Feb 2024 – Present</p>
+        <p>Frontline tech support for patrons and staff across Windows and macOS, public workstations, circulation platforms, and room booking tools. I also keep device inventory and equipment lending records accurate and troubleshoot library hardware.</p>
+      </div>
+      <div class="tile">
+        <span class="status">Current</span>
+        <h3>Founder, drivethemus1c</h3>
+        <p class="meta">2026 – Present</p>
+        <p>One-on-one remote tech support for 4 active clients, fixing audio interface, driver, and DAW setup issues for beginner music producers. I also lead 3 student interns as the client business for UCSC’s CRWN 195 program, setting scope and reviewing their 10-week deliverable.</p>
+      </div>
+      <div class="tile">
+        <span class="status">Current</span>
+        <h3>GetVirtual Business Assistance Intern, Team Lead</h3>
+        <p class="meta">Mar 2026 – Present</p>
+        <p>Leading a student consulting team on website, hosting, SEO, and online presence work for a local small business, turning client requirements into a coordinated project plan.</p>
       </div>
       <div class="tile">
         <span class="status">Current</span>
         <h3>Adobe Student Ambassador</h3>
-        <p>Helping students get comfortable with Creative Cloud tools through onboarding, peer support, and workshops. A big part of the role is making software feel less confusing and more useful.</p>
+        <p class="meta">Nov 2025 – Present</p>
+        <p>Supporting Creative Cloud adoption on campus through workshops and hands-on help with account setup, licensing access, and onboarding.</p>
       </div>
       <div class="tile">
-        <span class="status">Current</span>
-        <h3>Library IT and Circulation Support</h3>
-        <p>Supporting patrons and staff with devices, accounts, circulation systems, room booking tools, inventory workflows, and daily tech issues across a busy campus environment.</p>
+        <span class="status">Leadership</span>
+        <h3>Programs Chair, NSBE Executive Board</h3>
+        <p class="meta">National Society of Black Engineers • 2026 – 2027</p>
+        <p>Planning workshops, professional development programs, and community events with the executive board and campus partners to grow member engagement.</p>
       </div>
     </div>
   </section>
@@ -526,24 +579,58 @@
     </div>
 
     <div class="section-kicker" style="margin-top:70px;">More Work</div>
-    <h2 class="section-title">Learning and in progress</h2>
+    <h2 class="section-title">Ventures and in progress</h2>
     <div class="grid">
+      <div class="tile">
+        <span class="status">Active</span>
+        <h3>drivethemus1c</h3>
+        <p>My own remote support business for beginner music producers. I troubleshoot audio interfaces, drivers, and DAW configuration one-on-one, and I serve as the client business for UCSC’s CRWN 195 internship program, guiding a 3-person intern team through a 10-week project.</p>
+      </div>
       <div class="tile">
         <span class="status">WIP</span>
         <h3>IdeaFlow AI</h3>
         <p>A tool I’m building to help entrepreneurs turn rough ideas into structured plans. The goal is to move from vague thoughts to clearer problem statements, MVP scope, decision criteria, risks, and next steps.</p>
       </div>
       <div class="tile">
-        <span class="status">Completed</span>
-        <h3>Google IT Support Certificate</h3>
-        <p>Strengthened my foundation in troubleshooting, networking, operating systems, system administration, and support workflows so I can keep building toward IT and implementation roles.</p>
-        <p style="margin-top:10px;"><a href="https://www.coursera.org/account/accomplishments/professional-cert/B3MB0GEAZDH0" target="_blank" style="color: var(--ucsc-blue); font-weight:700;">View Certificate</a></p>
+        <span class="status">Concept</span>
+        <h3>EzCrop</h3>
+        <p>An AgTech startup concept for automated communication and distribution between farmers, clients, and distributors, turning customer discovery insights and workflow pain points into product requirements.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="dark">
+    <div class="section-kicker">Skills &amp; Education</div>
+    <h2 class="section-title">What I work with</h2>
+    <div class="grid">
+      <div class="tile">
+        <span class="status">Education</span>
+        <h3>UC Santa Cruz</h3>
+        <p class="meta">Expected June 2027</p>
+        <p>B.A. Computer Science, minor in Technology &amp; Information Management. 3.57 GPA, Dean’s Honors List.</p>
+        <p style="margin-top:12px;"><strong>Google IT Support Professional Certificate</strong> (completed)</p>
+        <p style="margin-top:10px;"><a href="https://www.coursera.org/account/accomplishments/professional-cert/B3MB0GEAZDH0" target="_blank" style="color: var(--ucsc-gold);">View Certificate</a></p>
       </div>
       <div class="tile">
-        <span class="status">Built</span>
-        <h3>Automated Beat Maker</h3>
-        <p>A browser based music project using JavaScript, TypeScript, React, and the Web Audio API. It connects my interest in music with automation, interface design, and web development.</p>
-        <p style="margin-top:10px;"><a href="https://automated-beats.vercel.app" target="_blank" style="color: var(--ucsc-blue); font-weight:700;">View Live</a> · <a href="https://github.com/DDriver-707/AutomatedBeats" target="_blank" style="color: var(--ucsc-blue); font-weight:700;">GitHub</a></p>
+        <span class="status">Coursework</span>
+        <h3>Relevant Courses</h3>
+        <ul>
+          <li>Data Structures &amp; Algorithms</li>
+          <li>Principles of Computer Systems Design</li>
+          <li>Computer Architecture</li>
+          <li>Computer Systems &amp; C Programming</li>
+          <li>Intro to Computer Graphics</li>
+          <li>Business Information Systems</li>
+          <li>Management of Technology</li>
+          <li>Technical Writing for Computer Engineers</li>
+        </ul>
+      </div>
+      <div class="tile">
+        <span class="status">Technical Skills</span>
+        <h3>IT &amp; Systems</h3>
+        <p>ServiceNow, Active Directory, Jamf, TeamViewer, Windows, macOS, endpoint provisioning and deployment, hardware diagnostics and repair, asset lifecycle and inventory, remote support, technical documentation.</p>
+        <h3 style="margin-top:18px;">Languages &amp; Tools</h3>
+        <p>Python, SQL, Git/GitHub, Google Workspace, Microsoft 365.</p>
       </div>
     </div>
   </section>
