@@ -49,7 +49,7 @@
     /* header */
     header {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: baseline;
       gap: 24px;
       padding: 24px var(--gutter);
@@ -62,27 +62,36 @@
     header nav a:hover { text-decoration: underline; }
 
     /* intro */
-    .intro {
-      display: grid;
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      min-height: min(86vh, 860px);
+    .intro { border-bottom: 1px solid var(--hair); }
+
+    .who { display: flex; align-items: center; gap: 18px; }
+
+    .who img {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      object-position: center 25%;
+      background: var(--concrete);
     }
 
-    .intro-text {
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: clamp(56px, 8vw, 112px) var(--gutter);
+    .who h1 { font-size: 20px; font-weight: 600; letter-spacing: 0; line-height: 1.3; }
+    .who p { color: var(--muted); font-size: 15px; }
+
+    .statement {
+      margin-top: clamp(40px, 6vw, 72px);
+      max-width: 22ch;
+      font-size: clamp(36px, 5.2vw, 64px);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
     }
 
-    .intro-text .lede {
+    .intro .more {
       margin-top: 28px;
-      max-width: 34ch;
-      font-size: clamp(20px, 2vw, 25px);
-      line-height: 1.4;
+      max-width: 60ch;
+      color: var(--muted);
+      font-size: 18px;
     }
-
-    .intro-text .more { margin-top: 20px; max-width: 58ch; color: var(--muted); }
 
     .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
 
@@ -99,24 +108,6 @@
     .button:hover { background: var(--ink); color: var(--bg); }
     .button.key { background: var(--yellow); border-color: var(--yellow); color: #111; }
     .button.key:hover { background: #111; border-color: #111; color: var(--yellow); }
-
-    .intro figure { background: var(--concrete); position: relative; }
-
-    .intro img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 30%;
-    }
-
-    .intro figcaption {
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      padding: 12px 16px;
-      background: var(--bg);
-      font-size: 14px;
-    }
 
     /* section head */
     .head {
@@ -227,23 +218,19 @@
     }
 
     @media (max-width: 860px) {
-      .intro, .head, .role, .lead, .split, .contact .inner { grid-template-columns: minmax(0, 1fr); }
-      .intro { min-height: 0; }
-      .intro figure { order: -1; aspect-ratio: 4 / 3; }
-      .intro-text { padding-top: 40px; }
+      .head, .role, .lead, .split, .contact .inner { grid-template-columns: minmax(0, 1fr); }
       .trio, .lists { grid-template-columns: minmax(0, 1fr); }
     }
 
     @media (max-width: 560px) {
-      header nav { display: none; }
+      header { display: none; }
       dl.facts div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
     }
   </style>
 </head>
 <body>
   <header>
-    <strong>Desmond Driver</strong>
-    <nav>
+    <nav aria-label="Sections">
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
@@ -252,10 +239,16 @@
   </header>
 
   <main>
-    <section class="intro">
-      <div class="intro-text">
-        <h1>Desmond Driver</h1>
-        <p class="lede">Technical Support Specialist at UC Santa Cruz IT Services, and founder of drivethemus1c.</p>
+    <section class="intro band">
+      <div class="inner">
+        <div class="who">
+          <img src="IMG_8969.png" alt="Desmond Driver" onerror="this.onerror=null; this.src='profile.jpg';" />
+          <div>
+            <h1>Desmond Driver</h1>
+            <p>Santa Cruz, California</p>
+          </div>
+        </div>
+        <p class="statement">Technical Support Specialist at UC Santa Cruz IT Services, and founder of drivethemus1c.</p>
         <p class="more">I image, deploy, and repair computers for UCSC faculty and staff, and I give beginner music producers one-on-one remote help with their audio interfaces, drivers, and DAWs. I graduate with a B.A. in Computer Science in June 2027.</p>
         <div class="actions">
           <a class="button key" href="Desmond_Driver_Resume_2026.pdf">Resume (PDF)</a>
@@ -263,10 +256,6 @@
           <a class="button" href="https://www.linkedin.com/in/desmond-driver-09b6b829b/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
-      <figure>
-        <img src="IMG_8969.png" alt="Desmond Driver standing in a vineyard, arms crossed" onerror="this.onerror=null; this.src='profile.jpg';" />
-        <figcaption>Santa Cruz, California</figcaption>
-      </figure>
     </section>
 
     <section id="experience" class="band">
