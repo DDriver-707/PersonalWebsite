@@ -3,648 +3,716 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Desmond Driver | CS, IT, and Product</title>
+  <title>Desmond Driver | IT Support & Music Tech</title>
+  <meta name="description" content="Desmond Driver: Technical Support Specialist at UCSC IT Services, founder of drivethemus1c, and UC Santa Cruz Computer Science student." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ucsc-blue: #003c6c;
-      --ucsc-gold: #f1b521;
-      --deep-blue: #071827;
-      --cream: #f7f1df;
-      --ink: #111111;
-      --muted: #d7dce2;
-      --card: rgba(7, 24, 39, 0.88);
+      --bg: #0e0e11;
+      --surface: #16161b;
+      --surface-2: #1c1c22;
+      --line: #2a2a33;
+      --text: #ededf0;
+      --muted: #a0a0ad;
+      --accent: #ffb23f;
+      --accent-soft: rgba(255, 178, 63, 0.12);
+      --live: #4ade80;
+      --display: "Space Grotesk", system-ui, sans-serif;
+      --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+      --wrap: 1120px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--cream);
-      color: var(--ink);
-      line-height: 1.6;
+      font-family: var(--body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+
+    .mono {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
     }
 
-    .page {
-      min-height: 100vh;
-      background: var(--cream);
-    }
-
+    /* ---------- header ---------- */
     header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(14, 14, 17, 0.82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    header .wrap {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 22px 8%;
-      border-bottom: 2px solid rgba(241, 181, 33, 0.55);
-      background: rgba(7, 24, 39, 0.58);
-      backdrop-filter: blur(10px);
+      justify-content: space-between;
+      height: 64px;
     }
 
     .logo {
-      font-weight: 900;
-      letter-spacing: 1.5px;
-      font-size: 0.95rem;
-      color: #ffffff;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
     }
 
-    .logo span {
-      color: var(--ucsc-gold);
-    }
+    .logo span { color: var(--accent); }
 
-    nav {
-      display: flex;
-      gap: 24px;
-      font-size: 0.9rem;
-      color: #edf2f7;
-    }
+    nav { display: flex; gap: 28px; }
 
     nav a {
-      border-bottom: 2px solid transparent;
-      padding-bottom: 4px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      transition: color 0.15s;
     }
 
-    nav a:hover {
-      color: var(--ucsc-gold);
-      border-color: var(--ucsc-gold);
-    }
+    nav a:hover { color: var(--accent); }
 
-    .hero {
-      min-height: 86vh;
+    /* ---------- hero ---------- */
+    .hero { padding: 88px 0 56px; }
+
+    .hero .wrap:not(.wave-wrap) {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 56px;
       align-items: center;
-      gap: 42px;
-      padding: 72px 8%;
-      background: var(--cream);
-      color: var(--ink);
     }
 
-    .eyebrow {
-      color: var(--ucsc-gold);
-      font-weight: 900;
-      letter-spacing: 2px;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      margin-bottom: 18px;
+    .now {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .now strong { color: var(--text); font-weight: 500; }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--live);
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6);
+      animation: ping 2.4s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes ping {
+      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55); }
+      70%, 100% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
     }
 
     h1 {
-      font-size: clamp(3.4rem, 8vw, 7.4rem);
-      line-height: 0.88;
-      letter-spacing: -5px;
-      max-width: 820px;
-      text-transform: uppercase;
-      color: var(--ink);
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: clamp(2.7rem, 6.2vw, 4.9rem);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
     }
 
-    .gold-line {
-      width: 88px;
-      height: 6px;
-      background: var(--ucsc-gold);
-      margin: 26px 0 0;
+    h1 em {
+      font-style: normal;
+      color: var(--accent);
     }
 
-    .subtitle {
+    .lede {
       margin-top: 26px;
-      max-width: 680px;
-      color: var(--ink);
-      font-size: 1.08rem;
+      max-width: 600px;
+      font-size: 1.1rem;
+      color: var(--muted);
     }
 
-    .subtitle strong {
-      color: var(--ucsc-gold);
-    }
+    .lede strong { color: var(--text); font-weight: 600; }
 
     .buttons {
-      margin-top: 32px;
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
+      margin-top: 34px;
     }
 
     .btn {
-      padding: 13px 18px;
-      border: 2px solid var(--ucsc-gold);
-      background: var(--ucsc-gold);
-      color: var(--deep-blue);
-      font-weight: 900;
-      border-radius: 0;
-      letter-spacing: 0.3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--line);
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
     }
 
-    .btn.secondary {
-      background: transparent;
-      color: var(--ink);
-      border-color: var(--ink);
+    .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #1a1205;
     }
 
-    .dark .btn.secondary,
-    .featured-project .btn.secondary,
-    .contact-strip .btn.secondary {
-      color: #ffffff;
-      border-color: #ffffff;
+    .btn.primary:hover { background: #ffc469; }
+
+    .portrait {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface);
     }
 
-    section a { color: var(--ucsc-blue); font-weight: 700; }
-    section a:hover { text-decoration: underline; }
-
-    .btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .profile-card {
-      background: var(--card);
-      border: 2px solid rgba(241, 181, 33, 0.72);
-      padding: 20px;
-      max-width: 430px;
-      margin-left: auto;
-      box-shadow: 18px 18px 0 rgba(241, 181, 33, 0.22);
-    }
-
-    .profile-card img {
+    .portrait img {
       width: 100%;
-      display: block;
       aspect-ratio: 4 / 5;
       object-fit: cover;
       object-position: center 30%;
-      border: 2px solid rgba(255,255,255,0.18);
-      filter: saturate(1.04) contrast(1.05);
     }
 
-    .card-meta {
-      margin-top: 18px;
-      display: grid;
-      gap: 10px;
-      color: #e8edf2;
-      font-size: 0.95rem;
-    }
-
-    .quick-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .quick-tags span {
-      border: 1px solid rgba(241, 181, 33, 0.8);
-      color: var(--ucsc-gold);
-      padding: 4px 8px;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-    }
-
-    section {
-      padding: 78px 8%;
-      background: var(--cream);
-      color: var(--ink);
-    }
-
-    section.dark {
-      background: var(--deep-blue);
-      color: #ffffff;
-    }
-
-    .section-kicker {
-      color: var(--ucsc-blue);
-      font-weight: 900;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      font-size: 0.75rem;
-      margin-bottom: 12px;
-    }
-
-    .dark .section-kicker {
-      color: var(--ucsc-gold);
-    }
-
-    .section-title {
-      font-size: clamp(2.2rem, 4vw, 4rem);
-      line-height: 1;
-      letter-spacing: -2px;
-      text-transform: uppercase;
-      margin-bottom: 30px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .tile {
-      border: 2px solid rgba(0, 60, 108, 0.28);
-      padding: 24px;
-      min-height: 235px;
-      background: #fffaf0;
-      box-shadow: 8px 8px 0 rgba(0, 60, 108, 0.08);
-    }
-
-    .dark .tile {
-      background: #0c2236;
-      border-color: rgba(241, 181, 33, 0.42);
-      box-shadow: 8px 8px 0 rgba(241, 181, 33, 0.13);
-    }
-
-    .tile h3 {
-      font-size: 1.18rem;
-      margin-bottom: 12px;
-      text-transform: uppercase;
-      line-height: 1.15;
-    }
-
-    .tile p {
-      color: #2c2c2c;
-    }
-
-    .dark .tile p {
-      color: #d9e2ea;
-    }
-
-    .tile .meta {
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      color: var(--ucsc-blue);
-      margin: -6px 0 12px;
-    }
-
-    .dark .tile .meta {
-      color: var(--ucsc-gold);
-    }
-
-    .tile ul {
-      margin-left: 18px;
-      color: #2c2c2c;
-    }
-
-    .dark .tile ul {
-      color: #d9e2ea;
-    }
-
-    .tile li {
-      margin-bottom: 6px;
-    }
-
-    .status {
-      display: inline-block;
-      margin-bottom: 12px;
-      padding: 4px 8px;
-      font-size: 0.72rem;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      border: 1px solid currentColor;
-      color: var(--ucsc-blue);
-      font-weight: 800;
-    }
-
-    .dark .status {
-      color: var(--ucsc-gold);
-    }
-
-    .about {
-      display: grid;
-      grid-template-columns: 0.75fr 1.25fr;
-      gap: 46px;
-      align-items: start;
-    }
-
-    .about p {
-      font-size: 1.08rem;
-      margin-bottom: 16px;
-      color: #2b2b2b;
-    }
-
-    .mini-list {
-      margin-top: 20px;
-      display: grid;
-      gap: 10px;
-    }
-
-    .mini-list div {
-      border-left: 5px solid var(--ucsc-gold);
-      background: #ffffff;
-      padding: 12px 14px;
-    }
-
-    .featured-project {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 28px;
-      align-items: stretch;
-      border: 2px solid rgba(241, 181, 33, 0.65);
-      background: #0c2236;
-      color: #ffffff;
-      padding: 28px;
-      box-shadow: 14px 14px 0 rgba(0, 60, 108, 0.18);
-    }
-
-    .featured-project .project-label {
-      color: var(--ucsc-gold);
-      text-transform: uppercase;
-      font-weight: 900;
-      letter-spacing: 1.5px;
-      font-size: 0.76rem;
-      margin-bottom: 10px;
-    }
-
-    .featured-project h3 {
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      line-height: 1;
-      text-transform: uppercase;
-      letter-spacing: -2px;
-      margin-bottom: 18px;
-    }
-
-    .featured-project p {
-      color: #e4ebf2;
-      margin-bottom: 16px;
-    }
-
-    .featured-project ul {
-      margin-left: 18px;
-      color: #e4ebf2;
-    }
-
-    .featured-project li {
-      margin-bottom: 8px;
-    }
-
-    .featured-project .buttons {
-      margin-top: 22px;
-    }
-
-    @media (max-width: 900px) {
-      .featured-project {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .contact-strip {
-      background: var(--ucsc-blue);
-      color: #fff;
-      padding: 44px 8%;
+    .portrait figcaption {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
       display: flex;
       justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      align-items: center;
-      border-top: 6px solid var(--ucsc-gold);
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(14, 14, 17, 0.78);
+      backdrop-filter: blur(8px);
+      color: var(--muted);
     }
 
-    .contact-strip h2 {
-      font-size: 2.2rem;
-      text-transform: uppercase;
-      letter-spacing: -1px;
+    .portrait figcaption span:first-child { color: var(--text); }
+
+    /* waveform */
+    .wave {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 46px;
+      margin-top: 64px;
+      opacity: 0.85;
     }
+
+    .wave i {
+      flex: 1;
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(to top, rgba(255, 178, 63, 0.25), var(--accent));
+      transform: scaleY(var(--h));
+      animation: level 1.8s ease-in-out infinite;
+    }
+
+    .wave i:nth-child(3n) { animation-delay: -0.4s; }
+    .wave i:nth-child(3n + 1) { animation-delay: -0.9s; }
+    .wave i:nth-child(4n) { animation-delay: -1.3s; animation-duration: 2.3s; }
+
+    @keyframes level {
+      0%, 100% { transform: scaleY(var(--h)); }
+      50% { transform: scaleY(calc(var(--h) * 0.4)); }
+    }
+
+    /* ---------- stats ---------- */
+    .stats {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .stats .wrap {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stat {
+      padding: 28px 24px;
+      border-left: 1px solid var(--line);
+    }
+
+    .stat:first-child { border-left: none; padding-left: 0; }
+
+    .stat b {
+      display: block;
+      font-family: var(--display);
+      font-size: 2.1rem;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .stat span { color: var(--muted); font-size: 0.92rem; }
+
+    /* ---------- sections ---------- */
+    section { padding: 104px 0; }
+
+    .label {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      max-width: 760px;
+    }
+
+    .section-intro {
+      margin-top: 16px;
+      max-width: 640px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    /* ---------- experience log ---------- */
+    .log { margin-top: 52px; border-top: 1px solid var(--line); }
+
+    .entry {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 32px;
+      padding: 34px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .entry .when { color: var(--muted); padding-top: 6px; }
+    .entry .when .live-tag { display: block; color: var(--live); margin-top: 6px; }
+
+    .entry h3 {
+      font-family: var(--display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+
+    .entry .org { color: var(--accent); font-weight: 500; margin-top: 2px; }
+
+    .entry p, .entry ul { margin-top: 12px; color: var(--muted); max-width: 720px; }
+    .entry ul { padding-left: 18px; }
+    .entry li { margin-bottom: 6px; }
+    .entry li::marker { color: var(--accent); }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+    .tags span {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+
+    /* ---------- projects ---------- */
+    #projects { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+    .feature {
+      margin-top: 52px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      padding: 40px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 178, 63, 0.35);
+      background:
+        radial-gradient(circle at 100% 0%, rgba(255, 178, 63, 0.14), transparent 55%),
+        var(--bg);
+    }
+
+    .feature h3 {
+      font-family: var(--display);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin: 10px 0 16px;
+    }
+
+    .feature p { color: var(--muted); }
+
+    .feature ul { list-style: none; display: grid; gap: 14px; align-content: center; }
+
+    .feature li {
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .feature li b { color: var(--text); font-weight: 600; }
+
+    .cards {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      padding: 28px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .card:hover { border-color: rgba(255, 178, 63, 0.5); transform: translateY(-3px); }
+
+    .card .state { color: var(--accent); }
+
+    .card h3 {
+      font-family: var(--display);
+      font-size: 1.35rem;
+      letter-spacing: -0.015em;
+      margin: 10px 0 10px;
+    }
+
+    .card p { color: var(--muted); font-size: 0.96rem; flex: 1; }
+
+    .links { display: flex; gap: 18px; margin-top: 20px; }
+
+    .links a {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      border-bottom: 1px solid transparent;
+    }
+
+    .links a:hover { border-color: var(--accent); }
+
+    /* ---------- toolkit ---------- */
+    .toolkit {
+      margin-top: 52px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .panel {
+      padding: 30px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .panel h3 {
+      font-family: var(--display);
+      font-size: 1.2rem;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+
+    .panel .sub { color: var(--muted); font-size: 0.95rem; }
+    .panel .tags { margin-top: 18px; }
+
+    .panel.edu { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+
+    .edu dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; margin-top: 18px; }
+    .edu dt { color: var(--muted); }
+    .edu dd { color: var(--text); }
+    .edu a { color: var(--accent); }
+
+    /* ---------- contact ---------- */
+    .contact {
+      padding: 110px 0;
+      text-align: center;
+      border-top: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 50% 120%, rgba(255, 178, 63, 0.16), transparent 60%),
+        var(--bg);
+    }
+
+    .contact h2 { margin: 0 auto; }
+    .contact .section-intro { margin: 16px auto 0; }
+    .contact .buttons { justify-content: center; }
 
     footer {
-      padding: 24px 8%;
-      background: #04111d;
-      color: #c9d2dc;
-      font-size: 0.9rem;
+      border-top: 1px solid var(--line);
+      padding: 26px 0;
+      color: var(--muted);
     }
 
+    footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    /* ---------- responsive ---------- */
     @media (max-width: 900px) {
-      nav {
-        display: none;
-      }
+      nav { display: none; }
+      .hero { padding-top: 56px; }
+      .hero .wrap:not(.wave-wrap), .feature, .panel.edu { grid-template-columns: 1fr; }
+      .portrait { max-width: 420px; }
+      .stats .wrap { grid-template-columns: 1fr 1fr; }
+      .stat:nth-child(3) { border-left: none; padding-left: 0; }
+      .stat:nth-child(n + 3) { border-top: 1px solid var(--line); }
+      .entry { grid-template-columns: 1fr; gap: 8px; }
+      .cards, .toolkit { grid-template-columns: 1fr; }
+      .panel.edu { grid-column: auto; }
+      .feature { padding: 28px; }
+      section { padding: 80px 0; }
+    }
 
-      .hero,
-      .about,
-      .grid {
-        grid-template-columns: 1fr;
-      }
-
-      h1 {
-        letter-spacing: -3px;
-      }
-
-      .profile-card {
-        margin-left: 0;
-      }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .wave i, .dot { animation: none; }
+      .btn, .card { transition: none; }
     }
   </style>
 </head>
 <body>
-  <main class="page">
-    <header>
-      <div class="logo">DESMOND <span>DRIVER</span></div>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="#top">Desmond <span>Driver</span></a>
       <nav>
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
+        <a href="#experience">experience</a>
+        <a href="#projects">projects</a>
+        <a href="#toolkit">toolkit</a>
+        <a href="#contact">contact</a>
       </nav>
-    </header>
+    </div>
+  </header>
 
+  <main id="top">
     <section class="hero">
-      <div>
-        <div class="eyebrow">UC Santa Cruz • CS + TIM • IT Support</div>
-        <h1>Building useful systems for real people.</h1>
-        <div class="gold-line"></div>
-        <p class="subtitle">
-          I’m Desmond Driver, a UCSC Computer Science student and Technical Support Specialist with UCSC IT Services, focused on <strong>IT support, endpoint deployment, business systems, and product thinking</strong>. I like work where I can talk to users, fix problems, and help turn scattered ideas into something clear and useful.
-        </p>
-        <div class="buttons">
-          <a class="btn" href="mailto:dtdriver@ucsc.edu">Email Me</a>
-          <a class="btn secondary" href="https://www.linkedin.com/in/desmond-driver-09b6b829b/">LinkedIn</a>
-          <a class="btn secondary" href="Desmond_Driver_Resume_2026.pdf">Resume</a>
-        </div>
-      </div>
-
-      <aside class="profile-card">
-        <img src="IMG_8969.png" alt="Portrait of Desmond Driver" onerror="this.onerror=null; this.src='profile.jpg';" />
-        <div class="card-meta">
-          <p><strong>Current lane:</strong> IT support, endpoint provisioning, business systems, and product operations.</p>
-          <p><strong>Based in:</strong> Santa Cruz, California</p>
-          <div class="quick-tags">
-            <span>UCSC ITS</span>
-            <span>Library IT</span>
-            <span>drivethemus1c</span>
-            <span>GetVirtual</span>
-            <span>Adobe</span>
-            <span>NSBE</span>
+      <div class="wrap">
+        <div>
+          <div class="now mono"><span class="dot"></span>Now: <strong>Technical Support Specialist, UCSC IT Services</strong></div>
+          <h1>Fixing tech on campus <em>and in the studio.</em></h1>
+          <p class="lede">
+            I’m Desmond. At UC Santa Cruz I <strong>image, deploy, and repair computers</strong> for faculty and staff. On my own, I run <strong>drivethemus1c</strong>, getting beginner music producers’ audio interfaces, drivers, and DAWs working. I graduate with a CS degree in June 2027.
+          </p>
+          <div class="buttons">
+            <a class="btn primary" href="Desmond_Driver_Resume_2026.pdf">View Resume</a>
+            <a class="btn" href="mailto:dtdriver@ucsc.edu">Email Me</a>
+            <a class="btn" href="https://www.linkedin.com/in/desmond-driver-09b6b829b/" target="_blank" rel="noopener">LinkedIn</a>
           </div>
         </div>
-      </aside>
+
+        <figure class="portrait">
+          <img src="IMG_8969.png" alt="Portrait of Desmond Driver" onerror="this.onerror=null; this.src='profile.jpg';" />
+          <figcaption class="mono"><span>Santa Cruz, CA</span><span>CS ’27</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="wrap wave-wrap">
+        <div class="wave" aria-hidden="true">
+          <i style="--h:.35"></i><i style="--h:.55"></i><i style="--h:.8"></i><i style="--h:.45"></i><i style="--h:.65"></i><i style="--h:.95"></i><i style="--h:.6"></i><i style="--h:.3"></i><i style="--h:.5"></i><i style="--h:.75"></i><i style="--h:1"></i><i style="--h:.7"></i><i style="--h:.4"></i><i style="--h:.25"></i><i style="--h:.55"></i><i style="--h:.85"></i><i style="--h:.6"></i><i style="--h:.35"></i><i style="--h:.7"></i><i style="--h:.9"></i><i style="--h:.5"></i><i style="--h:.3"></i><i style="--h:.6"></i><i style="--h:.8"></i><i style="--h:.45"></i><i style="--h:.65"></i><i style="--h:1"></i><i style="--h:.75"></i><i style="--h:.4"></i><i style="--h:.55"></i><i style="--h:.85"></i><i style="--h:.5"></i><i style="--h:.3"></i><i style="--h:.6"></i><i style="--h:.9"></i><i style="--h:.65"></i><i style="--h:.4"></i><i style="--h:.7"></i><i style="--h:.5"></i><i style="--h:.3"></i><i style="--h:.55"></i><i style="--h:.8"></i><i style="--h:.45"></i><i style="--h:.25"></i><i style="--h:.5"></i><i style="--h:.7"></i><i style="--h:.4"></i><i style="--h:.3"></i>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="wrap">
+        <div class="stat"><b>2+ yrs</b><span>supporting campus tech users</span></div>
+        <div class="stat"><b>4</b><span>active drivethemus1c clients</span></div>
+        <div class="stat"><b>3</b><span>student interns led</span></div>
+        <div class="stat"><b>3.57</b><span>GPA, Dean’s Honors</span></div>
+      </div>
+    </div>
+
+    <section id="experience">
+      <div class="wrap">
+        <span class="label mono">// experience</span>
+        <h2>Where I’m putting in the hours.</h2>
+        <p class="section-intro">Most of my week is hands-on support: setting up machines, working tickets, and helping people who just need their tech to work.</p>
+
+        <div class="log">
+          <article class="entry">
+            <div class="when mono">Sept 2026 – Now<span class="live-tag">● current</span></div>
+            <div>
+              <h3>Technical Support Specialist</h3>
+              <div class="org">UCSC IT Services · Hardware Depot</div>
+              <ul>
+                <li>Image and deploy Windows and macOS computers for faculty, staff, and departments: wiping PCs via BIOS and reimaging them with a custom MDT LiteTouch USB tool, and enrolling Macs in Jamf, from setup through handoff.</li>
+                <li>Work incidents and service requests in ServiceNow and resolve issues remotely over TeamViewer, documenting each fix so tickets stay auditable.</li>
+                <li>Diagnose and repair laptop and desktop hardware, and process retired equipment through secure e-waste disposal.</li>
+                <li>Create and manage user accounts and security group membership in Active Directory.</li>
+              </ul>
+              <div class="tags"><span>Jamf</span><span>MDT</span><span>ServiceNow</span><span>TeamViewer</span><span>Active Directory</span></div>
+            </div>
+          </article>
+
+          <article class="entry">
+            <div class="when mono">2026 – Now<span class="live-tag">● current</span></div>
+            <div>
+              <h3>Founder</h3>
+              <div class="org">drivethemus1c</div>
+              <p>One-on-one remote tech support for 4 active clients, troubleshooting audio interface, driver, and DAW configuration issues for beginner music producers. I also lead 3 student interns as the client business for UCSC’s CRWN 195 program, setting project scope and reviewing their 10-week deliverable.</p>
+              <div class="tags"><span>Remote support</span><span>Audio interfaces</span><span>DAWs</span><span>Drivers</span></div>
+            </div>
+          </article>
+
+          <article class="entry">
+            <div class="when mono">Feb 2024 – Now<span class="live-tag">● current</span></div>
+            <div>
+              <h3>Library IT &amp; Circulation Maintenance</h3>
+              <div class="org">UCSC University Library</div>
+              <p>Frontline tech support for patrons and staff across Windows and macOS systems, public workstations, circulation platforms, and room booking tools. I keep device inventory and equipment lending records accurate and troubleshoot library hardware.</p>
+              <div class="tags"><span>Windows</span><span>macOS</span><span>Inventory</span><span>Help desk</span></div>
+            </div>
+          </article>
+
+          <article class="entry">
+            <div class="when mono">Mar 2026 – Now<span class="live-tag">● current</span></div>
+            <div>
+              <h3>Business Assistance Intern, Team Lead</h3>
+              <div class="org">GetVirtual</div>
+              <p>Leading a student consulting team on website, hosting, SEO, and online presence work for a local small business, turning client requirements into a coordinated project plan.</p>
+              <div class="tags"><span>Client work</span><span>Web &amp; hosting</span><span>SEO</span></div>
+            </div>
+          </article>
+
+          <article class="entry">
+            <div class="when mono">Nov 2025 – Now<span class="live-tag">● current</span></div>
+            <div>
+              <h3>Student Ambassador</h3>
+              <div class="org">Adobe</div>
+              <p>Supporting Creative Cloud adoption on campus through workshops and hands-on help with account setup, licensing access, and onboarding.</p>
+              <div class="tags"><span>Creative Cloud</span><span>Workshops</span><span>Onboarding</span></div>
+            </div>
+          </article>
+
+          <article class="entry">
+            <div class="when mono">2026 – 2027</div>
+            <div>
+              <h3>Programs Chair, Executive Board</h3>
+              <div class="org">National Society of Black Engineers (NSBE)</div>
+              <p>Planning workshops, professional development programs, and community events with the executive board and campus partners to grow member engagement.</p>
+              <div class="tags"><span>Leadership</span><span>Events</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <span class="label mono">// projects</span>
+        <h2>Things I’ve built and started.</h2>
+
+        <div class="feature">
+          <div>
+            <span class="label mono">Featured · Running since 2026</span>
+            <h3>drivethemus1c</h3>
+            <p>New producers often get stuck before their first beat because their gear won’t talk to their computer. I started drivethemus1c to fix that: remote, one-on-one support that gets their setup working so they can get back to making music.</p>
+          </div>
+          <ul>
+            <li><b>4 active clients</b> supported one-on-one, remotely</li>
+            <li><b>Audio interfaces, drivers, and DAW setup</b> are the usual fixes</li>
+            <li><b>Client business for UCSC’s CRWN 195</b>, scoping and reviewing a 3-intern, 10-week project</li>
+          </ul>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <span class="state mono">Built</span>
+            <h3>Automated Beat Maker</h3>
+            <p>A browser-based music tool built with JavaScript, TypeScript, React, and the Web Audio API. Working through timing, playback, and browser quirks taught me a lot about audio on the web.</p>
+            <div class="links">
+              <a href="https://automated-beats.vercel.app" target="_blank" rel="noopener">Live ↗</a>
+              <a href="https://github.com/DDriver-707/AutomatedBeats" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </article>
+          <article class="card">
+            <span class="state mono">In progress</span>
+            <h3>IdeaFlow AI</h3>
+            <p>A tool that helps entrepreneurs turn rough ideas into structured plans: clearer problem statements, MVP scope, decision criteria, risks, and next steps.</p>
+          </article>
+          <article class="card">
+            <span class="state mono">Concept</span>
+            <h3>EzCrop</h3>
+            <p>An AgTech startup concept for automated communication and distribution between farmers, clients, and distributors, built from customer discovery and workflow pain points.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="toolkit">
+      <div class="wrap">
+        <span class="label mono">// toolkit</span>
+        <h2>What I work with.</h2>
+
+        <div class="toolkit">
+          <div class="panel">
+            <h3>IT &amp; Systems</h3>
+            <p class="sub">What I use day to day at the Hardware Depot and the library.</p>
+            <div class="tags">
+              <span>ServiceNow</span><span>Active Directory</span><span>Jamf</span><span>TeamViewer</span><span>Windows</span><span>macOS</span><span>Endpoint provisioning</span><span>Hardware diagnostics &amp; repair</span><span>Asset lifecycle &amp; inventory</span><span>Remote support</span><span>Technical documentation</span>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Languages &amp; Tools</h3>
+            <p class="sub">From CS coursework and my own projects.</p>
+            <div class="tags">
+              <span>Python</span><span>SQL</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Git / GitHub</span><span>Google Workspace</span><span>Microsoft 365</span>
+            </div>
+          </div>
+          <div class="panel edu">
+            <div>
+              <h3>UC Santa Cruz</h3>
+              <p class="sub">B.A. Computer Science, minor in Technology &amp; Information Management</p>
+              <dl class="mono">
+                <dt>Graduating</dt><dd>June 2027</dd>
+                <dt>GPA</dt><dd>3.57, Dean’s Honors List</dd>
+                <dt>Certificate</dt><dd><a href="https://www.coursera.org/account/accomplishments/professional-cert/B3MB0GEAZDH0" target="_blank" rel="noopener">Google IT Support Professional ↗</a></dd>
+              </dl>
+            </div>
+            <div>
+              <h3>Relevant coursework</h3>
+              <div class="tags">
+                <span>Data Structures &amp; Algorithms</span><span>Computer Systems Design</span><span>Computer Architecture</span><span>Systems &amp; C Programming</span><span>Computer Graphics</span><span>Business Information Systems</span><span>Management of Technology</span><span>Technical Writing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <span class="label mono">// contact</span>
+        <h2>Hiring for IT support or tech operations? Let’s talk.</h2>
+        <p class="section-intro">I’m looking for roles where I can keep doing hands-on support and grow into systems and operations work.</p>
+        <div class="buttons">
+          <a class="btn primary" href="mailto:dtdriver@ucsc.edu">dtdriver@ucsc.edu</a>
+          <a class="btn" href="https://www.linkedin.com/in/desmond-driver-09b6b829b/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="Desmond_Driver_Resume_2026.pdf">Resume (PDF)</a>
+        </div>
+      </div>
     </section>
   </main>
 
-  <section id="about">
-    <div class="about">
-      <div>
-        <div class="section-kicker">About</div>
-        <h2 class="section-title">A mix of tech, people, and execution.</h2>
-      </div>
-      <div>
-        <p>
-          I’m studying Computer Science with a Technology &amp; Information Management minor at UC Santa Cruz (graduating June 2027, 3.57 GPA, Dean’s Honors). I’m not only interested in writing code. I’m interested in how technology actually gets used, supported, explained, and improved.
-        </p>
-        <p>
-          That is why my experience sits across campus IT (imaging and deploying computers, working tickets, managing accounts), library tech support, remote support for music producers through my own business, client website work, and Adobe student onboarding. I enjoy being the person who can understand the technical side and still communicate it clearly to the people using it.
-        </p>
-        <div class="mini-list">
-          <div><strong>What I bring:</strong> troubleshooting, hardware repair, endpoint deployment, communication, documentation, and follow through.</div>
-          <div><strong>What I’m looking for:</strong> IT, implementation, product operations, or business systems roles.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="experience" class="dark">
-    <div class="section-kicker">Experience</div>
-    <h2 class="section-title">Work I’m doing right now</h2>
-    <div class="grid">
-      <div class="tile">
-        <span class="status">Current</span>
-        <h3>Technical Support Specialist, UCSC IT Services</h3>
-        <p class="meta">Hardware Depot • Sept 2026 – Present</p>
-        <ul>
-          <li>Image and deploy Windows and macOS computers for faculty, staff, and departments, using a custom MDT LiteTouch USB imaging tool for PCs and Jamf for Macs.</li>
-          <li>Work incidents and requests in ServiceNow and support users remotely through TeamViewer.</li>
-          <li>Diagnose and repair laptops and desktops, and manage accounts and security groups in Active Directory.</li>
-        </ul>
-      </div>
-      <div class="tile">
-        <span class="status">Current</span>
-        <h3>Library IT and Circulation Maintenance</h3>
-        <p class="meta">UCSC University Library • Feb 2024 – Present</p>
-        <p>Frontline tech support for patrons and staff across Windows and macOS, public workstations, circulation platforms, and room booking tools. I also keep device inventory and equipment lending records accurate and troubleshoot library hardware.</p>
-      </div>
-      <div class="tile">
-        <span class="status">Current</span>
-        <h3>Founder, drivethemus1c</h3>
-        <p class="meta">2026 – Present</p>
-        <p>One-on-one remote tech support for 4 active clients, fixing audio interface, driver, and DAW setup issues for beginner music producers. I also lead 3 student interns as the client business for UCSC’s CRWN 195 program, setting scope and reviewing their 10-week deliverable.</p>
-      </div>
-      <div class="tile">
-        <span class="status">Current</span>
-        <h3>GetVirtual Business Assistance Intern, Team Lead</h3>
-        <p class="meta">Mar 2026 – Present</p>
-        <p>Leading a student consulting team on website, hosting, SEO, and online presence work for a local small business, turning client requirements into a coordinated project plan.</p>
-      </div>
-      <div class="tile">
-        <span class="status">Current</span>
-        <h3>Adobe Student Ambassador</h3>
-        <p class="meta">Nov 2025 – Present</p>
-        <p>Supporting Creative Cloud adoption on campus through workshops and hands-on help with account setup, licensing access, and onboarding.</p>
-      </div>
-      <div class="tile">
-        <span class="status">Leadership</span>
-        <h3>Programs Chair, NSBE Executive Board</h3>
-        <p class="meta">National Society of Black Engineers • 2026 – 2027</p>
-        <p>Planning workshops, professional development programs, and community events with the executive board and campus partners to grow member engagement.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects">
-    <div class="section-kicker">Featured Project</div>
-    <h2 class="section-title">A project that shows how I think</h2>
-    <div class="featured-project">
-      <div>
-        <div class="project-label">Built • Web Audio • React</div>
-        <h3>Automated Beat Maker</h3>
-        <p>
-          A browser based music tool I built to connect my interest in music with automation and web development. It gave me practice with timing, state, audio playback, and making an interface that is simple enough for someone to actually use.
-        </p>
-        <div class="buttons">
-          <a class="btn" href="https://automated-beats.vercel.app" target="_blank">View Live</a>
-          <a class="btn secondary" href="https://github.com/DDriver-707/AutomatedBeats" target="_blank">GitHub</a>
-        </div>
-      </div>
-      <div>
-        <p><strong>Why it matters:</strong> it shows the kind of work I enjoy. Taking a creative idea, breaking it into technical pieces, and turning it into something interactive.</p>
-        <ul>
-          <li>Built with JavaScript, TypeScript, React, and the Web Audio API.</li>
-          <li>Worked through timing, playback, and browser compatibility issues.</li>
-          <li>Connects product thinking, music, and technical implementation.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="section-kicker" style="margin-top:70px;">More Work</div>
-    <h2 class="section-title">Ventures and in progress</h2>
-    <div class="grid">
-      <div class="tile">
-        <span class="status">Active</span>
-        <h3>drivethemus1c</h3>
-        <p>My own remote support business for beginner music producers. I troubleshoot audio interfaces, drivers, and DAW configuration one-on-one, and I serve as the client business for UCSC’s CRWN 195 internship program, guiding a 3-person intern team through a 10-week project.</p>
-      </div>
-      <div class="tile">
-        <span class="status">WIP</span>
-        <h3>IdeaFlow AI</h3>
-        <p>A tool I’m building to help entrepreneurs turn rough ideas into structured plans. The goal is to move from vague thoughts to clearer problem statements, MVP scope, decision criteria, risks, and next steps.</p>
-      </div>
-      <div class="tile">
-        <span class="status">Concept</span>
-        <h3>EzCrop</h3>
-        <p>An AgTech startup concept for automated communication and distribution between farmers, clients, and distributors, turning customer discovery insights and workflow pain points into product requirements.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills" class="dark">
-    <div class="section-kicker">Skills &amp; Education</div>
-    <h2 class="section-title">What I work with</h2>
-    <div class="grid">
-      <div class="tile">
-        <span class="status">Education</span>
-        <h3>UC Santa Cruz</h3>
-        <p class="meta">Expected June 2027</p>
-        <p>B.A. Computer Science, minor in Technology &amp; Information Management. 3.57 GPA, Dean’s Honors List.</p>
-        <p style="margin-top:12px;"><strong>Google IT Support Professional Certificate</strong> (completed)</p>
-        <p style="margin-top:10px;"><a href="https://www.coursera.org/account/accomplishments/professional-cert/B3MB0GEAZDH0" target="_blank" style="color: var(--ucsc-gold);">View Certificate</a></p>
-      </div>
-      <div class="tile">
-        <span class="status">Coursework</span>
-        <h3>Relevant Courses</h3>
-        <ul>
-          <li>Data Structures &amp; Algorithms</li>
-          <li>Principles of Computer Systems Design</li>
-          <li>Computer Architecture</li>
-          <li>Computer Systems &amp; C Programming</li>
-          <li>Intro to Computer Graphics</li>
-          <li>Business Information Systems</li>
-          <li>Management of Technology</li>
-          <li>Technical Writing for Computer Engineers</li>
-        </ul>
-      </div>
-      <div class="tile">
-        <span class="status">Technical Skills</span>
-        <h3>IT &amp; Systems</h3>
-        <p>ServiceNow, Active Directory, Jamf, TeamViewer, Windows, macOS, endpoint provisioning and deployment, hardware diagnostics and repair, asset lifecycle and inventory, remote support, technical documentation.</p>
-        <h3 style="margin-top:18px;">Languages &amp; Tools</h3>
-        <p>Python, SQL, Git/GitHub, Google Workspace, Microsoft 365.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="contact-strip">
-    <h2>Let’s connect</h2>
-    <div class="buttons">
-      <a class="btn" href="mailto:dtdriver@ucsc.edu">dtdriver@ucsc.edu</a>
-      <a class="btn secondary" href="https://www.linkedin.com/in/desmond-driver-09b6b829b/">LinkedIn</a>
-    </div>
-  </section>
-
   <footer>
-    © 2026 Desmond Driver. Built for GitHub Pages.
+    <div class="wrap mono">
+      <span>© 2026 Desmond Driver</span>
+      <span>Santa Cruz, CA</span>
+    </div>
   </footer>
 </body>
 </html>
